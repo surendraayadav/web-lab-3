@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>043</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .form-group { margin-bottom: 12px; }
+        label { display: inline-block; width: 150px; }
+        .error { color: red; font-size: 13px; margin-left: 10px; }
+    </style>
+</head>
+<body>
+
+    <h2>Registration Form</h2>
+
+    <form id="regForm" onsubmit="return validateForm()">
+        <div class="form-group">
+            <label>Full Name:</label>
+            <input type="text" id="name">
+            <span id="nameError" class="error"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="text" id="email">
+            <span id="emailError" class="error"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Password:</label>
+            <input type="password" id="password">
+            <span id="passwordError" class="error"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Confirm Password:</label>
+            <input type="password" id="confirmPassword">
+            <span id="confirmPasswordError" class="error"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Age:</label>
+            <input type="number" id="age">
+            <span id="ageError" class="error"></span>
+        </div>
+
+        <div class="form-group">
+            <input type="checkbox" id="terms">
+            I agree to terms & conditions
+            <span id="termsError" class="error"></span>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        function validateForm() {
+            // Clear all previous errors
+            document.getElementById("nameError").innerText = "";
+            document.getElementById("emailError").innerText = "";
+            document.getElementById("passwordError").innerText = "";
+            document.getElementById("confirmPasswordError").innerText = "";
+            document.getElementById("ageError").innerText = "";
+            document.getElementById("termsError").innerText = "";
+
+            let isValid = true;
+
+            // Read values
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let password = document.getElementById("password").value;
+            let confirmPassword = document.getElementById("confirmPassword").value;
+            let age = document.getElementById("age").value;
+            let terms = document.getElementById("terms").checked;
+
+            // Validate Name
+            if (name === "") {
+                document.getElementById("nameError").innerText = "Name is required";
+                isValid = false;
+            } else if (name.length < 3) {
+                document.getElementById("nameError").innerText = "Name must be at least 3 characters";
+                isValid = false;
+            }
+
+            // Validate Email (using exact pattern from instructions)
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email === "") {
+                document.getElementById("emailError").innerText = "Email is required";
+                isValid = false;
+            } else if (!emailPattern.test(email)) {
+                document.getElementById("emailError").innerText = "Enter a valid email";
+                isValid = false;
+            }
+
+            // Validate Password
+            if (password === "") {
+                document.getElementById("passwordError").innerText = "Password is required";
+                isValid = false;
+            } else if (password.length < 6) {
+                document.getElementById("passwordError").innerText = "Password must be at least 6 characters";
+                isValid = false;
+            }
+
+            // Validate Confirm Password
+            if (confirmPassword === "") {
+                document.getElementById("confirmPasswordError").innerText = "Please confirm your password";
+                isValid = false;
+            } else if (confirmPassword !== password) {
+                document.getElementById("confirmPasswordError").innerText = "Passwords do not match";
+                isValid = false;
+            }
+
+            // Validate Age
+            if (age === "") {
+                document.getElementById("ageError").innerText = "Age is required";
+                isValid = false;
+            
+            }
+
+            // Validate Terms Checkbox
+            if (!terms) {
+                document.getElementById("termsError").innerText = "You must agree to the terms";
+                isValid = false;
+            }
+
+            // Final check
+            if (isValid) {
+                alert("Registration successful!");
+            }
+
+            // Returning false prevents the page from refreshing when errors exist (or keeps it clean)
+            return false; 
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>043</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        #displayText { font-size: 20px; font-weight: bold; color: black; }
+        input { padding: 5px; margin-right: 5px; }
+        button { padding: 6px 12px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h2>Text & Style Changer</h2>
+
+    <p id="displayText">Welcome to JavaScript Lab!</p>
+
+    <label>New Text:</label>
+    <input type="text" id="newText" placeholder="Type new text here">
+    
+    <button onclick="changeText()">Change Text</button>
+    <button onclick="changeColor()">Change Color</button>
+
+    <script>
+        function changeText() {
+            let inputValue = document.getElementById("newText").value;
+            
+            // Only change if the user actually typed something
+            if (inputValue.trim() !== "") {
+                document.getElementById("displayText").innerText = inputValue;
+            }
+        }
+
+        function changeColor() {
+            let p = document.getElementById("displayText");
+            
+            // Toggle between black and red
+            if (p.style.color === "red") {
+                p.style.color = "black";
+            } else {
+                p.style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>
